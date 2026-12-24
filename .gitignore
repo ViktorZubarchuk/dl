@@ -4,3 +4,4 @@ __pycache__/
 venv/
 .venv/
 mnist/train.pt
+mnist/test.pt
