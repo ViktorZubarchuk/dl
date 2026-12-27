@@ -1,9 +1,9 @@
 import torch
 import torch.nn as nn
 from torch.optim import SGD
-from utils import train_model, test_model
+from train_utils import train_model, test_model
 from torch.utils.data import DataLoader, TensorDataset
-from models import MODEL_MLP, MODEL_CNN
+from models.architectures import MODEL_MLP, MODEL_CNN
 
 torch.manual_seed(42)
 
@@ -38,7 +38,7 @@ train_model(
     train_loader=train_loader
 )
 model_mlp.load_state_dict(
-    torch.load('model_mlp.pth', weights_only=True)
+    torch.load('weights\\model_mlp.pth', weights_only=True)
 )
 test_model(model_mlp, 'model_mlp', loss_fn=nn.CrossEntropyLoss(), test_loader=test_loader)
 
@@ -52,7 +52,7 @@ train_model(
     train_loader=train_loader
 )
 model_cnn.load_state_dict(
-    torch.load('model_cnn.pth', weights_only=True)
+    torch.load('weights\\model_cnn.pth', weights_only=True)
 )
 test_model(model_cnn, 'model_cnn', loss_fn=nn.CrossEntropyLoss(), test_loader=test_loader)
 

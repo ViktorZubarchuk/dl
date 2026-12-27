@@ -28,7 +28,7 @@ def train_model(model, model_type, epochs, optimizer, loss_fn, train_loader):
             f'Accuracy = {accuracy:.2f}\n',
             f'Preds: {preds[0]} | True: {labels[0]}\n\n'
         )
-    torch.save(model.state_dict(), f'{model_type}.pth')
+    torch.save(model.state_dict(), f'weights\\{model_type}.pth')
 
 def test_model(model, model_type, loss_fn, test_loader):
     print(model_type)
