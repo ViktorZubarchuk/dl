@@ -3,12 +3,17 @@ import torch.nn as nn
 from torch.optim import SGD
 from train_utils import train_model, test_model
 from torch.utils.data import DataLoader, TensorDataset
-from models.architectures import MODEL_MLP, MODEL_CNN
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.append(str(ROOT_DIR))
+from models.architectures import *
 
 torch.manual_seed(42)
 
-data_train = torch.load("train.pt", weights_only=True)
-data_test = torch.load("test.pt", weights_only=True)
+data_train = torch.load("data\\train.pt", weights_only=True)
+data_test = torch.load("data\\test.pt", weights_only=True)
 
 train_dataset = TensorDataset(
     data_train["X"],
@@ -23,8 +28,8 @@ test_dataset = TensorDataset(
 train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)
 test_loader = DataLoader(test_dataset, batch_size=64, shuffle=False)
 
-model_mlp = MODEL_MLP
-model_cnn = MODEL_CNN
+model_mlp = build_mlp()
+model_cnn = build_cnn()
 
 optimizer_mlp = SGD(model_mlp.parameters(), lr = 0.01)
 optimizer_cnn = SGD(model_cnn.parameters(), lr = 0.01)

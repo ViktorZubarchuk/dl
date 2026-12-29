@@ -14,6 +14,12 @@ class DrawingWidget(QWidget):
         self.image.fill(Qt.GlobalColor.black)
 
         self.setFixedSize(280, 280)
+        self.setCursor(Qt.CursorShape.CrossCursor)
+        self.setStyleSheet("""
+            background-color: #050914;
+            border: 1px solid #29364B;
+            border-radius: 12px;
+        """)
 
         self.pen = QPen(Qt.GlobalColor.white)
         self.pen.setWidth(15)
