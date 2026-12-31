@@ -3,5 +3,11 @@ __pycache__/
 
 venv/
 .venv/
+
 mnist/data/train.pt
 mnist/data/test.pt
+
+spam/data/train.pt
+spam/data/test.pt
+spam/data/vocabulary.pt
+spam/data/SMSSpamCollection
