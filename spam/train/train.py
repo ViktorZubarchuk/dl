@@ -7,7 +7,7 @@ from train.train_utils import train_model
 
 torch.manual_seed(42)
 
-vocab = torch.load('data//vocab.pt')
+vocab = torch.load('data\\vocabulary.pt')
 data_train = torch.load("data\\train.pt", weights_only=True)
 data_test = torch.load("data\\test.pt", weights_only=True)
 spam_count = (data_train['y'] == 1).sum().item()
